@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Three Modes of AI-Driven Engineering</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #e8e4dc;
+    padding: 2rem 1rem;
+    min-height: 100vh;
+  }
+
+  :root {
+    --ink: #1a1814;
+    --ink-2: #4a4640;
+    --ink-3: #8a8680;
+    --paper: #f8f5f0;
+    --paper-2: #efeae2;
+    --paper-3: #d8d1c4;
+    --accent: #c84b2f;
+    --gold: #a07830;
+    --teal: #1d6b5a;
+    --blue: #2450a0;
+    --rule: rgba(26,24,20,0.12);
+  }
+
+  .guide {
+    font-family: 'Instrument Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    padding: 3rem 2.5rem;
+    max-width: 860px;
+    margin: 0 auto;
+    border: 1px solid var(--paper-3);
+    border-radius: 4px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  }
+
+  .masthead {
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 1.25rem;
+    margin-bottom: 2rem;
+  }
+
+  .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 0.5rem;
+  }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.6rem;
+    line-height: 1.1;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 0.75rem;
+  }
+
+  h1 em { font-style: italic; color: var(--accent); }
+
+  .subtitle {
+    font-size: 15px;
+    color: var(--ink-2);
+    line-height: 1.6;
+    max-width: 580px;
+  }
+
+  .tier-nav {
+    display: flex;
+    margin-bottom: 2.5rem;
+    border: 2px solid #1a1814;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .tier-btn {
+    flex: 1;
+    padding: 0.75rem 0.5rem;
+    background: #efeae2;
+    border: none;
+    border-right: 2px solid #1a1814;
+    cursor: pointer;
+    text-align: center;
+    transition: background 0.15s;
+  }
+
+  .tier-btn:last-child { border-right: none; }
+  .tier-btn:hover { background: #d8d1c4; }
+
+  .tier-btn.active { background: #1a1814; }
+
+  .tier-btn .tier-label {
+    display: block;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #8a8680;
+    margin-bottom: 4px;
+  }
+
+  .tier-btn.active .tier-label { color: #a0998e; }
+
+  .tier-btn .tier-name {
+    display: block;
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1a1814;
+  }
+
+  .tier-btn.active .tier-name { color: #f8f5f0; }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .tier-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .tier-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 5rem;
+    line-height: 1;
+    font-weight: 400;
+    flex-shrink: 0;
+    width: 80px;
+    text-align: center;
+  }
+
+  .t1 .tier-number { color: var(--ink-3); }
+  .t2 .tier-number { color: var(--gold); }
+  .t3 .tier-number { color: var(--accent); }
+
+  .tier-name-heading {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+    margin-bottom: 0.35rem;
+    color: var(--ink);
+  }
+
+  .tier-tagline {
+    font-size: 14px;
+    color: var(--ink-2);
+    line-height: 1.5;
+    font-style: italic;
+  }
+
+  .definition-box {
+    background: var(--paper-2);
+    border-left: 3px solid var(--ink);
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.75rem;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .t2 .definition-box { border-left-color: var(--gold); }
+  .t3 .definition-box { border-left-color: var(--accent); }
+
+  .definition-box p { font-size: 14px; line-height: 1.7; color: var(--ink); }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--paper-3);
+    border-radius: 4px;
+    padding: 1rem 1.1rem;
+  }
+
+  .card-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 0.65rem;
+  }
+
+  .card ul { list-style: none; padding: 0; }
+
+  .card ul li {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink-2);
+    padding: 4px 0 4px 1rem;
+    border-bottom: 1px solid var(--rule);
+    position: relative;
+  }
+
+  .card ul li:last-child { border-bottom: none; }
+  .card ul li::before { content: '–'; position: absolute; left: 0; color: var(--ink-3); }
+
+  .example-block {
+    background: var(--paper-2);
+    border: 1px solid var(--paper-3);
+    border-radius: 4px;
+    padding: 1.1rem 1.25rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .example-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 0.5rem;
+  }
+
+  .example-scenario { font-size: 13.5px; line-height: 1.6; color: var(--ink); margin-bottom: 0.75rem; }
+
+  .example-contrast {
+    font-size: 12.5px;
+    color: var(--ink-2);
+    line-height: 1.5;
+    border-top: 1px solid var(--rule);
+    padding-top: 0.6rem;
+    font-style: italic;
+  }
+
+  .code-hint {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    background: var(--ink);
+    color: #c8bfb0;
+    border-radius: 3px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1.75rem;
+    line-height: 1.7;
+  }
+
+  .code-hint .comment { color: #6a6358; }
+  .code-hint .keyword { color: #e8734a; }
+  .code-hint .string { color: #88b070; }
+
+  .signal-row { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1.75rem; }
+
+  .signal-pill {
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: 100px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.03em;
+  }
+
+  .pill-bad  { background: #fce8e8; color: #8a2020; border: 1px solid #f0c0c0; }
+  .pill-good { background: #e4f0e8; color: #1a5028; border: 1px solid #b8d8c0; }
+  .pill-next { background: #e8f0fc; color: #1a2c6a; border: 1px solid #b8c8f0; }
+
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--paper-3);
+    border: 1px solid var(--paper-3);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+  }
+
+  .overview-cell { background: var(--paper); padding: 1.25rem 1rem; }
+
+  .ov-tier {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.35rem;
+  }
+
+  .ov-name { font-family: 'DM Serif Display', serif; font-size: 1.15rem; font-weight: 400; margin-bottom: 0.5rem; }
+  .ov-desc { font-size: 12.5px; color: var(--ink-2); line-height: 1.5; margin-bottom: 0.75rem; }
+  .ov-who  { font-size: 11px; font-family: 'DM Mono', monospace; color: var(--ink-3); }
+
+  .ov-c1 .ov-tier { color: var(--ink-3); }
+  .ov-c2 .ov-tier { color: var(--gold); }
+  .ov-c3 .ov-tier { color: var(--accent); }
+  .ov-c1 .ov-name { color: var(--ink); }
+  .ov-c2 .ov-name { color: var(--gold); }
+  .ov-c3 .ov-name { color: var(--accent); }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 0.65rem;
+  }
+
+  .mcp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--paper-3);
+    border: 1px solid var(--paper-3);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 1.75rem;
+  }
+
+  .mcp-card { background: var(--paper); padding: 1rem 1.1rem; }
+
+  .mcp-role {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+
+  .mcp-fe .mcp-role   { color: var(--teal); }
+  .mcp-be .mcp-role   { color: var(--blue); }
+  .mcp-data .mcp-role { color: var(--gold); }
+  .mcp-infra .mcp-role{ color: var(--accent); }
+
+  .mcp-tool { font-size: 13px; font-weight: 500; color: var(--ink); margin-bottom: 0.4rem; }
+  .mcp-desc { font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }
+
+  .mcp-intro {
+    background: var(--paper-2);
+    border-left: 3px solid var(--ink-3);
+    padding: 0.9rem 1.1rem;
+    border-radius: 0 4px 4px 0;
+    margin-bottom: 1.25rem;
+  }
+
+  .mcp-intro p { font-size: 13.5px; line-height: 1.6; color: var(--ink-2); }
+
+  .divider { border: none; border-top: 1px solid var(--rule); margin: 2rem 0; }
+
+  .upgrade-path { background: var(--paper-2); border-radius: 4px; padding: 1.25rem; margin-bottom: 1.5rem; }
+  .upgrade-path p { font-size: 13.5px; line-height: 1.7; color: var(--ink-2); }
+  .upgrade-path p + p { margin-top: 0.75rem; }
+  .upgrade-path strong { color: var(--ink); font-weight: 500; }
+
+  @media (max-width: 600px) {
+    .guide { padding: 1.5rem 1.25rem; }
+    h1 { font-size: 1.8rem; }
+    .two-col, .overview-grid, .mcp-grid { grid-template-columns: 1fr; }
+    .tier-header { flex-direction: column; gap: 0.5rem; }
+    .tier-number { font-size: 3rem; width: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="guide">
+  <div class="masthead">
+    <div class="eyebrow">Engineering Excellence · Internal Guide</div>
+    <h1>The Three Modes of<br><em>AI-Driven</em> Engineering</h1>
+    <p class="subtitle">Most engineers are still in the first mode. This guide explains all three — and how to move up.</p>
+  </div>
+
+  <div class="overview-grid">
+    <div class="overview-cell ov-c1">
+      <div class="ov-tier">Mode 01</div>
+      <div class="ov-name">AI-Assisted</div>
+      <div class="ov-desc">You write code. AI reviews, suggests, or completes lines. You are still the executor.</div>
+      <div class="ov-who">Most engineers today</div>
+    </div>
+    <div class="overview-cell ov-c2">
+      <div class="ov-tier">Mode 02</div>
+      <div class="ov-name">AI-Driven</div>
+      <div class="ov-desc">AI writes code. You direct, review, and architect. You become the decision-maker.</div>
+      <div class="ov-who">Where we should be now</div>
+    </div>
+    <div class="overview-cell ov-c3">
+      <div class="ov-tier">Mode 03</div>
+      <div class="ov-name">Agentic</div>
+      <div class="ov-desc">AI plans and executes multi-step tasks with tools. You set goals and guardrails.</div>
+      <div class="ov-who">Where some of us need to be</div>
+    </div>
+  </div>
+
+  <div class="tier-nav">
+    <button class="tier-btn active" onclick="showTier('t1', this)">
+      <span class="tier-label">Mode 01</span>
+      <span class="tier-name">AI-Assisted</span>
+    </button>
+    <button class="tier-btn" onclick="showTier('t2', this)">
+      <span class="tier-label">Mode 02</span>
+      <span class="tier-name">AI-Driven</span>
+    </button>
+    <button class="tier-btn" onclick="showTier('t3', this)">
+      <span class="tier-label">Mode 03</span>
+      <span class="tier-name">Agentic</span>
+    </button>
+    <button class="tier-btn" onclick="showTier('t4', this)">
+      <span class="tier-label">Practical</span>
+      <span class="tier-name">Level Up</span>
+    </button>
+  </div>
+
+  <!-- MODE 01 -->
+  <div class="section t1 active" id="t1">
+    <div class="tier-header">
+      <div class="tier-number">01</div>
+      <div class="tier-meta">
+        <div class="tier-name-heading">AI-Assisted Development</div>
+        <div class="tier-tagline">"I'm still doing the work. AI just makes me faster."</div>
+      </div>
+    </div>
+    <div class="definition-box">
+      <p>The engineer is the primary executor. AI is a productivity multiplier — autocomplete, inline suggestions, quick Q&A. The workflow is fundamentally unchanged; AI sits alongside you like a very fast search engine that can also type.</p>
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <div class="card-title">Typical behaviors</div>
+        <ul>
+          <li>Tab-completing in Copilot</li>
+          <li>Asking ChatGPT to explain an error</li>
+          <li>Generating a boilerplate function</li>
+          <li>Using AI to write a regex</li>
+          <li>Asking for a SQL query</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">What limits this mode</div>
+        <ul>
+          <li>You're still the bottleneck</li>
+          <li>Context is fragmented per-prompt</li>
+          <li>AI only sees what you paste</li>
+          <li>Output quality = your prompt quality</li>
+          <li>No tool use or real-world grounding</li>
+        </ul>
+      </div>
+    </div>
+    <div class="example-block">
+      <div class="example-label">A concrete example</div>
+      <div class="example-scenario">You hit a TypeScript error. You copy it, paste it into ChatGPT, read the explanation, then go back to your editor and fix it yourself.</div>
+      <div class="example-contrast">The AI contributed knowledge. You still did the work of diagnosing, deciding, and fixing.</div>
+    </div>
+    <div class="section-label">Warning signs you're stuck here</div>
+    <div class="signal-row">
+      <span class="signal-pill pill-bad">copy-pasting errors into chat</span>
+      <span class="signal-pill pill-bad">single-prompt, no context</span>
+      <span class="signal-pill pill-bad">AI as search engine</span>
+      <span class="signal-pill pill-bad">you're still writing every file</span>
+    </div>
+  </div>
+
+  <!-- MODE 02 -->
+  <div class="section t2" id="t2">
+    <div class="tier-header">
+      <div class="tier-number">02</div>
+      <div class="tier-meta">
+        <div class="tier-name-heading">AI-Driven Development</div>
+        <div class="tier-tagline">"AI does the implementation. I direct, review, and decide."</div>
+      </div>
+    </div>
+    <div class="definition-box">
+      <p>The engineer shifts from executor to director. You provide rich context, architectural intent, and clear acceptance criteria. The AI produces full implementations. Your job is to review, steer, and integrate — not to type code.</p>
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <div class="card-title">What changes in your workflow</div>
+        <ul>
+          <li>You write specs, not code</li>
+          <li>You give full file context, not snippets</li>
+          <li>You review diffs, not generate them</li>
+          <li>You iterate via conversation</li>
+          <li>You hold the architectural vision</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">Skills that matter now</div>
+        <ul>
+          <li>Writing precise requirements</li>
+          <li>Knowing when output is wrong</li>
+          <li>Prompting with system context</li>
+          <li>Giving feedback, not edits</li>
+          <li>Decomposing tasks clearly</li>
+        </ul>
+      </div>
+    </div>
+    <div class="example-block">
+      <div class="example-label">The same task, done differently</div>
+      <div class="example-scenario">You open your IDE, load the full service file into context, and tell Claude: "This endpoint has a race condition on concurrent writes — here's the schema and the handler. Add a lock, don't change the API contract." Claude rewrites the handler. You review the diff and merge it.</div>
+      <div class="example-contrast">You never wrote a line. You made the decisions. That's the inversion.</div>
+    </div>
+    <div class="code-hint">
+      <span class="comment"># Instead of this (AI-Assisted)</span><br>
+      <span class="keyword">You:</span> <span class="string">"How do I debounce in React?"</span><br><br>
+      <span class="comment"># Do this (AI-Driven)</span><br>
+      <span class="keyword">You:</span> <span class="string">"Here's SearchBar.tsx [full file]. The onSearch fires on every keystroke and hammers the API. Add 300ms debounce. Keep existing prop types. Don't touch the CSS."</span>
+    </div>
+    <div class="section-label">Signs you're operating in this mode</div>
+    <div class="signal-row">
+      <span class="signal-pill pill-good">full file context in every prompt</span>
+      <span class="signal-pill pill-good">reviewing diffs not writing code</span>
+      <span class="signal-pill pill-good">iterating via conversation</span>
+      <span class="signal-pill pill-good">specs before implementation</span>
+    </div>
+    <div class="section-label">Ready for Mode 03?</div>
+    <div class="signal-row">
+      <span class="signal-pill pill-next">tasks span multiple files</span>
+      <span class="signal-pill pill-next">you want AI to run tests</span>
+      <span class="signal-pill pill-next">you want AI to verify its own output</span>
+    </div>
+  </div>
+
+  <!-- MODE 03 -->
+  <div class="section t3" id="t3">
+    <div class="tier-header">
+      <div class="tier-number">03</div>
+      <div class="tier-meta">
+        <div class="tier-name-heading">Agentic Development</div>
+        <div class="tier-tagline">"I set the goal. AI plans, executes, and uses tools to complete it."</div>
+      </div>
+    </div>
+    <div class="definition-box">
+      <p>The engineer sets objectives and guardrails. The AI operates as an autonomous agent — using tools like file systems, browsers, terminals, and APIs to execute multi-step tasks with real-world feedback loops. The AI doesn't just respond; it acts.</p>
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <div class="card-title">What agents can do</div>
+        <ul>
+          <li>Read and write files autonomously</li>
+          <li>Run tests and act on failures</li>
+          <li>Query databases and parse results</li>
+          <li>Call APIs and handle responses</li>
+          <li>Navigate UIs and verify rendering</li>
+          <li>Chain multi-step reasoning</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">Your new responsibilities</div>
+        <ul>
+          <li>Define clear success criteria</li>
+          <li>Set boundaries on what it can touch</li>
+          <li>Review outcomes, not steps</li>
+          <li>Design the tool environment</li>
+          <li>Know when to intervene</li>
+        </ul>
+      </div>
+    </div>
+    <div class="example-block">
+      <div class="example-label">What agentic looks like in practice</div>
+      <div class="example-scenario">You tell Claude Code: "The order service is returning 500s on high-concurrency writes. Find the issue, fix it, and confirm the fix passes the load test." Claude reads the service code, runs the test suite to reproduce the failure, identifies the missing transaction lock, edits the handler, re-runs the tests, confirms they pass, and reports back with a summary of what it changed and why.</div>
+      <div class="example-contrast">You set the goal. The agent used real tools — the file system, the test runner, the terminal — to execute the entire loop without hand-holding.</div>
+    </div>
+    <hr class="divider">
+    <div class="section-label">What makes an agent powerful: MCP tools</div>
+    <div class="mcp-intro">
+      <p>MCP (Model Context Protocol) is how you give an AI agent access to real tools. Instead of the agent only knowing what you paste into a prompt, it can actively read your repo, query your database, run your tests, or inspect a live system. Examples span every part of the stack.</p>
+    </div>
+    <div class="mcp-grid">
+      <div class="mcp-card mcp-fe">
+        <div class="mcp-role">Frontend</div>
+        <div class="mcp-tool">Playwright MCP</div>
+        <div class="mcp-desc">Agent renders the browser and sees the actual UI — not just the source. Detects visual regressions, verifies component states, confirms fixes without manual checking.</div>
+      </div>
+      <div class="mcp-card mcp-be">
+        <div class="mcp-role">Backend</div>
+        <div class="mcp-tool">Database MCP</div>
+        <div class="mcp-desc">Agent queries your database directly — inspect schemas, trace slow queries, verify data integrity after migrations. No more pasting EXPLAIN outputs into chat.</div>
+      </div>
+      <div class="mcp-card mcp-be">
+        <div class="mcp-role">Backend</div>
+        <div class="mcp-tool">GitHub / GitLab MCP</div>
+        <div class="mcp-desc">Agent reads PRs, issues, and commit history. Useful for impact analysis, generating changelogs, or tracing which commit introduced a regression.</div>
+      </div>
+      <div class="mcp-card mcp-infra">
+        <div class="mcp-role">Infra / Platform</div>
+        <div class="mcp-tool">Filesystem + Terminal MCP</div>
+        <div class="mcp-desc">Agent reads configs, edits IaC files, runs scripts, and validates output. Useful for scaffolding, linting pipelines, or diagnosing CI failures end-to-end.</div>
+      </div>
+      <div class="mcp-card mcp-data">
+        <div class="mcp-role">Data / Analytics</div>
+        <div class="mcp-tool">API / Webhook MCP</div>
+        <div class="mcp-desc">Agent calls internal or external APIs, parses responses, and acts on results. Useful for data validation pipelines, integration testing, or automating audit checks.</div>
+      </div>
+      <div class="mcp-card mcp-be">
+        <div class="mcp-role">Backend</div>
+        <div class="mcp-tool">Observability MCP</div>
+        <div class="mcp-desc">Agent reads logs, traces, and metrics from Datadog or OpenTelemetry. Give it an incident and it can trace the root cause across your stack autonomously.</div>
+      </div>
+    </div>
+    <div class="section-label">The common thread</div>
+    <div class="example-block">
+      <div class="example-scenario">Every MCP tool does the same thing: it closes the feedback loop. Instead of the agent guessing at the state of your system, it can observe it directly. That's what makes agentic different from AI-driven — the agent verifies, not just generates.</div>
+    </div>
+    <div class="section-label">Tools that enable agentic mode</div>
+    <div class="signal-row">
+      <span class="signal-pill pill-good">Claude Code (terminal agent)</span>
+      <span class="signal-pill pill-good">Playwright MCP</span>
+      <span class="signal-pill pill-good">Database MCP</span>
+      <span class="signal-pill pill-good">Filesystem MCP</span>
+      <span class="signal-pill pill-good">GitHub MCP</span>
+      <span class="signal-pill pill-good">Observability MCP</span>
+    </div>
+  </div>
+
+  <!-- LEVEL UP -->
+  <div class="section t4" id="t4">
+    <div class="tier-header">
+      <div class="tier-number" style="font-size: 3rem; line-height: 1.2; color: var(--blue);">↑</div>
+      <div class="tier-meta">
+        <div class="tier-name-heading">How to Level Up</div>
+        <div class="tier-tagline">Concrete steps to move from where you are to where you should be.</div>
+      </div>
+    </div>
+    <div class="section-label">From Mode 01 → Mode 02</div>
+    <div class="upgrade-path">
+      <p><strong>Stop prompting with fragments.</strong> Before sending any prompt, open the full file and include it. Give Claude the schema, the service, the test — not just the error message. Start every session with a brief: what the codebase does, what pattern you follow, what you don't want touched.</p>
+      <p><strong>Flip the interaction.</strong> Instead of "how do I do X," write "here's my file, implement X, leave Y alone." You're no longer asking for advice — you're delegating an implementation task. Your job becomes reviewing the output, not producing it.</p>
+    </div>
+    <div class="section-label">From Mode 02 → Mode 03</div>
+    <div class="upgrade-path">
+      <p><strong>Install Claude Code.</strong> This gives Claude a terminal, file access, and the ability to run commands. You stop pasting code — the agent reads your repo directly. Give it a task with clear success criteria, let it work, review the result.</p>
+      <p><strong>Add one MCP server relevant to your work.</strong> If you're backend, start with a Database or GitHub MCP. If you're frontend, start with Playwright. If you're in infra, start with the Filesystem MCP. The goal is to give the agent one real tool it can use to verify its own work.</p>
+      <p><strong>Set goals, not steps.</strong> Instead of "change this function," try "this endpoint is slow under load, find the bottleneck and fix it." Give the agent permission to navigate, run tests, and verify. You review the outcome, not the process.</p>
+    </div>
+    <hr class="divider">
+    <div class="section-label">The mental model shift</div>
+    <div class="two-col">
+      <div class="card">
+        <div class="card-title">Old model</div>
+        <ul>
+          <li>I write code</li>
+          <li>AI is a tool I use</li>
+          <li>Quality = my skill</li>
+          <li>Speed = my typing speed</li>
+          <li>Bottleneck = me</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">New model</div>
+        <ul>
+          <li>I direct implementation</li>
+          <li>AI is a junior I manage</li>
+          <li>Quality = my review depth</li>
+          <li>Speed = task clarity</li>
+          <li>Bottleneck = my specs</li>
+        </ul>
+      </div>
+    </div>
+    <div class="example-block">
+      <div class="example-label">The honest question to ask yourself</div>
+      <div class="example-scenario">In the last sprint, what percentage of the code in your PRs did you write character-by-character? If the answer is over 50%, you're still in Mode 01. The goal isn't to write less — it's to review more and direct better.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showTier(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tier-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
