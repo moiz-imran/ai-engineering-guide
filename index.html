@@ -110,10 +110,21 @@
   .mcp-fe .mcp-role{color:#1d6b5a}.mcp-be .mcp-role{color:#2450a0}.mcp-data .mcp-role{color:#a07830}.mcp-infra .mcp-role{color:#c84b2f}
   .mcp-tool{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:.3rem}
   .mcp-desc{font-size:12px;color:var(--ink2);line-height:1.4}
+  .toc{display:flex;flex-wrap:wrap;gap:.35rem .65rem;margin-bottom:2rem;padding-bottom:1rem;border-bottom:1px solid var(--rule)}
+  .toc a{font-family:'DM Mono',monospace;font-size:11px;color:var(--ink2);text-decoration:none;letter-spacing:.05em;white-space:nowrap}
+  .toc a:hover{color:var(--ink)}
+  .agents-tmpl{background:#1e1c18;border-radius:4px;overflow:hidden;margin-bottom:1.25rem}
+  .agents-tmpl-head{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#888;padding:.55rem 1rem;border-bottom:1px solid #333}
+  .agents-pre{font-family:'DM Mono',monospace;font-size:11.5px;color:#c8c0b0;line-height:1.65;padding:1rem;white-space:pre-wrap;overflow-x:auto;margin:0}
+  .recovery-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--paper3);border:1px solid var(--paper3);border-radius:4px;overflow:hidden;margin-bottom:1.25rem}
+  .recovery-card{background:var(--paper);padding:.85rem 1rem}
+  .recovery-level{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--danger);margin-bottom:.25rem}
+  .recovery-action{font-size:12.5px;color:var(--ink2);line-height:1.5}
+  .recovery-action strong{color:var(--ink);display:block;margin-bottom:.2rem;font-size:13px}
   @media(max-width:600px){
     .g{padding:1.5rem 1.25rem}
     h1{font-size:1.8rem}
-    .two-col,.map-grid,.mcp-grid{grid-template-columns:1fr}
+    .two-col,.map-grid,.mcp-grid,.recovery-grid{grid-template-columns:1fr}
   }
 </style>
 </head>
@@ -125,7 +136,16 @@
     <p class="sub">Most guides tell you where to go. This one shows you where you actually are — including the places people get hurt along the way.</p>
   </div>
 
-  <div class="sec">
+  <nav class="toc">
+    <a href="#s01">01 · The Two Dimensions</a>
+    <a href="#s02">02 · The 8-Level Ladder</a>
+    <a href="#s03">03 · The Pitfalls</a>
+    <a href="#s04">04 · Trust Infrastructure</a>
+    <a href="#s05">05 · The Dracula Effect</a>
+    <a href="#s06">06 · The Honest Question</a>
+  </nav>
+
+  <div class="sec" id="s01">
     <div class="sec-label">Section 01</div>
     <div class="sec-title">The two dimensions that matter</div>
     <div class="sec-sub">Moving fast with AI isn't the goal. Moving fast with verified output is. These two axes tell you more about your situation than any label.</div>
@@ -167,16 +187,16 @@
       </div>
     </div>
 
-    <div class="credit">8-level ladder framework by <strong>Steve Yegge</strong> (Sourcegraph / "Vibe Coding"). Source: <a href="https://newsletter.pragmaticengineer.com/p/steve-yegge-on-ai-agents-and-the">The Pragmatic Engineer, Feb 2026</a>.</div>
   </div>
 
   <hr class="divider">
 
-  <div class="sec">
+  <div class="sec" id="s02">
     <div class="sec-label">Section 02</div>
     <div class="sec-title">The 8-level ladder</div>
     <div class="sec-sub">Self-locate precisely. Most engineers plateau at L3–L4 and don't realise it. L5 is the real inflection point.</div>
     <div class="prose">Yegge drew this on a whiteboard in Australia after watching engineers operate at every level simultaneously in the same room. It's a spectrum of how much you trust agents and how much you let them run.</div>
+    <div class="credit">Framework by <strong>Steve Yegge</strong> (Sourcegraph / "Vibe Coding"). Source: <a href="https://newsletter.pragmaticengineer.com/p/steve-yegge-on-ai-agents-and-the">The Pragmatic Engineer, Feb 2026</a>.</div>
     <div class="ladder-wrap" id="ladderWrap"></div>
     <div class="sec-label" style="margin-top:.5rem">Which level are you?</div>
     <div class="ladder-btns" id="ladderBtns"></div>
@@ -185,7 +205,7 @@
 
   <hr class="divider">
 
-  <div class="sec">
+  <div class="sec" id="s03">
     <div class="sec-label">Section 03</div>
     <div class="sec-title">The pitfalls: where people get hurt</div>
     <div class="sec-sub">The danger isn't moving too slowly. It's moving fast without understanding what you're accumulating.</div>
@@ -221,11 +241,32 @@
     <div class="callout warn">
       <p><strong>The tech debt valley.</strong> Around L3–L4, velocity peaks but code quality quietly declines. Engineers feel productive — they're shipping fast — but accumulating debt they can't see because they've stopped reading the code. The valley only becomes visible months later, during incidents or when a new engineer tries to onboard.</p>
     </div>
+
+    <div class="sec-label" style="margin-top:1.25rem">Already in the danger zone? Recovery paths</div>
+    <div class="prose">If you recognise your team in the pitfalls above, here's how to pull back without stopping velocity.</div>
+    <div class="recovery-grid">
+      <div class="recovery-card">
+        <div class="recovery-level">Stuck at L3 (YOLO)</div>
+        <div class="recovery-action"><strong>Add one gate before the next PR</strong>Commit to a simple rule: run the test suite automatically and block merge if it fails. Even a 20% test coverage bar changes the risk profile immediately.</div>
+      </div>
+      <div class="recovery-card">
+        <div class="recovery-level">Stuck at L4 (comprehension gap)</div>
+        <div class="recovery-action"><strong>Introduce the explain-back ritual</strong>Before merging, ask the agent: "Explain what you changed and why, in plain English." If the explanation surprises you, you're not ready to merge.</div>
+      </div>
+      <div class="recovery-card">
+        <div class="recovery-level">Already have unexplained debt</div>
+        <div class="recovery-action"><strong>Run a debt audit sprint</strong>Dedicate one day to reading code you can't explain. Don't fix it — just understand it. Ask the agent to walk you through sections. Comprehension before cleanup.</div>
+      </div>
+      <div class="recovery-card">
+        <div class="recovery-level">Multi-agent coordination chaos (L6)</div>
+        <div class="recovery-action"><strong>Stop adding agents, define scope first</strong>Write explicit ownership boundaries — which agent owns which directories or concerns — before starting any new agentic session.</div>
+      </div>
+    </div>
   </div>
 
   <hr class="divider">
 
-  <div class="sec">
+  <div class="sec" id="s04">
     <div class="sec-label">Section 04</div>
     <div class="sec-title">Building trust infrastructure</div>
     <div class="sec-sub">Trust isn't a feeling. It's tooling. These are the concrete things that let you increase autonomy safely.</div>
@@ -255,6 +296,39 @@
       </div>
     </div>
 
+    <div class="sec-label">AGENTS.md starter template</div>
+    <div class="prose">Copy this into your repo root before hitting L5. Every placeholder in brackets is something you must fill in — the value comes from knowing your own codebase, not from the agent.</div>
+    <div class="agents-tmpl">
+      <div class="agents-tmpl-head">AGENTS.md — paste into repo root, fill in the brackets</div>
+      <pre class="agents-pre"># AGENTS.md
+
+## Project conventions
+- [Language/runtime, e.g. "TypeScript strict mode, Node 22, ESM only"]
+- [Formatting, e.g. "Prettier 3, 2-space indent, single quotes, trailing commas"]
+- [Naming, e.g. "camelCase for vars/fns, PascalCase for types/components"]
+
+## Do not touch without human review
+- [e.g. "src/auth/ — security-sensitive, requires human sign-off on every PR"]
+- [e.g. "db/migrations/ — append-only; never edit or delete existing files"]
+- [e.g. "contracts/api-v1/ — public interface, breaking changes need RFC"]
+
+## How to run and interpret tests
+- [e.g. "npm test — unit suite. Must pass before any merge."]
+- [e.g. "npm run e2e — Playwright. Run after UI changes. Snapshots in tests/snapshots/."]
+- [e.g. "A failing test is a blocker, not a signal to --skip. Fix the test or the code."]
+
+## Key architectural decisions
+- [e.g. "We use the repository pattern. No ORM calls directly in route handlers."]
+- [e.g. "Global state: Zustand only. No Redux, no Context for shared state."]
+- [e.g. "API versioning: /api/v1/ prefix on all routes. Never remove a field — deprecate it."]
+
+## Quality gate (required before every PR)
+1. All tests pass locally
+2. No TypeScript errors (`tsc --noEmit`)
+3. Agent can explain every change it made in plain English
+4. No files modified outside the stated task scope</pre>
+    </div>
+
     <div class="sec-label">MCP tools: closing the verification loop</div>
     <div class="prose">MCP (Model Context Protocol) is how you give an agent the ability to observe your system — not just generate into it. Every MCP tool answers the same question: how does the agent know its output is actually correct?</div>
     <div class="mcp-grid">
@@ -269,7 +343,7 @@
 
   <hr class="divider">
 
-  <div class="sec">
+  <div class="sec" id="s05">
     <div class="sec-label">Section 05</div>
     <div class="sec-title">The Dracula effect</div>
     <div class="sec-sub">Nobody talks about this. They should.</div>
@@ -310,7 +384,7 @@
 
   <hr class="divider">
 
-  <div class="sec">
+  <div class="sec" id="s06">
     <div class="sec-label">Section 06</div>
     <div class="sec-title">The honest question</div>
     <div class="callout safe">
@@ -374,7 +448,7 @@ function buildLadder(){
     row.innerHTML=`<div class="l-num">${lv.n}</div><div class="l-body"><strong>${lv.name}</strong><span>${lv.desc}</span></div><div class="l-tag"><span class="l-badge" id="badge-${lv.id}">you</span></div>`;
     wrap.appendChild(row);
   });
-  [...levels].reverse().forEach(lv=>{
+  [...levels].forEach(lv=>{
     const b=document.createElement('button');
     b.className='lbtn';
     b.textContent=lv.n+' — '+lv.name;
